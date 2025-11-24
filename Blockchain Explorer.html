@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blockchain Career Explorer • Team C</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Preload Google Fonts for live switching -->
+  <link id="font-link-0" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Comic+Sans+MS:400,700&display=swap" />
+  <link id="font-link-1" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Orbitron:700,900&display=swap" />
+  <link id="font-link-2" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" />
+  <link id="font-link-3" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:700,800&display=swap" />
+  <link id="font-link-4" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Code:700&display=swap" />
+  <link id="font-link-5" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Courier+Prime:700&display=swap" />
+  <link id="font-link-6" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:700&display=swap" />
+  <link id="font-link-7" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:700&display=swap" />
+  <link id="font-link-8" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:700&display=swap" />
+  <link id="font-link-9" rel="stylesheet" href="https://fonts.googleapis.com/css?family=VT323&display=swap" />
+  <link id="font-link-10" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:700&display=swap" />
+  <link id="font-link-11" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Manrope:700&display=swap" />
+  <link id="font-link-12" rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:700&display=swap" />
+  <link id="font-link-13" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Geist:700&display=swap" />
+  <link id="font-link-14" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Work+Sans:700&display=swap" />
+  <link id="font-link-15" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Spectral:700&display=swap" />
+  <link id="font-link-16" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Zilla+Slab:700&display=swap" />
+  <link id="font-link-17" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Aleo:700&display=swap" />
+  <link id="font-link-18" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Bitter:700&display=swap" />
+  <link id="font-link-19" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Frank+Ruhl+Libre:700&display=swap" />
+  <link id="font-link-20" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:700&display=swap" />
+  <link id="font-link-21" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lexend:700&display=swap" />
+  <link id="font-link-22" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Urbanist:700&display=swap" />
+  <link id="font-link-23" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Canicule+Display:700&display=swap" />
+  <link id="font-link-24" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Satoshi:700&display=swap" />
+  <link id="font-link-25" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Migra:700&display=swap" />
+  <link id="font-link-26" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Champ:700&display=swap" />
+  <link id="font-link-27" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Switzer:700&display=swap" />
+  <link id="font-link-28" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Eudoxus+Sans:700&display=swap" />
+  <link id="font-link-29" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Piazzolla:700&display=swap" />
+  <style>
+    :root {
+      --primary: #08F7FE;
+      --secondary: #FE53BB;
+      --accent: #F5D300;
+      --nav-active: #161C22;
+      --header-gradient: linear-gradient(92deg,#08F7FE 20%,#FE53BB 100%);
+      --divider-color: #FD62BC;
+      --sidebar-bg: linear-gradient(120deg,#221139 80%,#00C3FA77 100%);
+      --sidebar-glow: 0 0 18px #09F7FD, 0 0 28px #FF3DBE;
+      --shadow: 0 2px 24px #1c0435b5;
+      --dark-bg: #181922;
+      --dark-bg-gradient: linear-gradient(120deg,#24263b 82%,#19162c 110%);
+      --dark-card-bg: #262840;
+      --dark-card-text: #eaf6ff;
+      --dark-heading-text: #97faff;
+      --white-bg: #FAFEFF;
+      --white-card-bg: #FFFFFF;
+      --white-card-text: #20272B;
+      --white-heading-text: #0A3D5E;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+      transition: background .8s, color .3s, font-family .3s;
+      display: flex;
+      background: var(--dark-bg-gradient);
+      color: var(--dark-card-text);
+    }
+    body.white {
+      background: var(--white-bg);
+      color: var(--white-card-text);
+    }
+    /* Floating background and bubbles */
+    .bg-float {
+      position: fixed;
+      top: 0; left: 0; width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+      background: none;
+      transition: background 1s;
+    }
+    .bg-float.water {background: radial-gradient(circle at 50% 82%, #66D1FF80 28%, #357DBB7D 71%, #232D4955 110%);}
+    .bg-float.space {background: linear-gradient(120deg, #24192B 18%, #222963 55%, #7C78FE 83%);}
+    .bg-float.neonglitch {background: linear-gradient(99deg, #2C0074 21%, #EC16C3 54%, #08F7FE 86%, #FF3DBE 100%);}
+    .bg-float.skyblue {background: linear-gradient(90deg, #96EAFD 46%, #FCFFFF 100%);}
+    .bg-float.white {background: var(--white-bg);}
+    .bg-float.dark {background: var(--dark-bg-gradient);}
+    .bg-float.retro {background: linear-gradient(137deg,#796CF2 0,#FFC272 51%,#FFB1D5 100%);}
+    .bg-float.gold {background: linear-gradient(120deg,#FFF9D9 57%,#FFE556 100%);}
+    .bg-float.pastel {background: linear-gradient(145deg,#DEE7F6 0,#B6E2D3 48%,#F6D5E7 100%);}
+    .bg-float.coral {background: linear-gradient(91deg,#FCA497 17%,#FFA073 45%,#FFE19A 100%);}
+    .bg-float.grayscale {background: linear-gradient(97deg,#EEE 38%,#B4B7BD 84%);}
+    .bg-float.forest {background: linear-gradient(130deg,#162C1D 13%,#319655 67%,#F7FFF1 100%);}
+    .bg-float.dusk {background: linear-gradient(130deg,#2D1A42 25%,#FF7FA2 96%);}
+    .bg-float.purplematrix {background: linear-gradient(120deg,#210544 81%,#7E79AD 33%,#E440FB 100%);}
+    .bg-float.cyberpunk {background: linear-gradient(133deg,#191A4B 11%,#EA4EBA 49%,#FDBB3A 100%);}
+    .bg-float.earth {background: linear-gradient(111deg,#346E25 17%,#87DDCF 54%,#4A9AD3 100%);}
+    .bg-float.clay {background: linear-gradient(121deg,#EED4BB 12%,#E1B382 44%,#C89666 100%);}
+    .bg-float.tricolor {background: linear-gradient(140deg,#5EE7DF 0,#B490CA 53%,#F8B195 100%);}
+    .bg-float.peach {background: linear-gradient(150deg,#FFF4E5 1%,#FFD6D6 90%);}
+    .bg-float.lilac {background: linear-gradient(150deg,#E2D6F9 16%,#CFD8DC 100%);}
+    /* Bubble background container */
+    .bubble-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+    /* animated bubbles style */
+    .bubble {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 10px #fff9, 0 0 24px #afebfa33;
+      animation: bubbleUp 8s linear infinite;
+    }
+    .bubble.water { background: rgba(120, 206, 255, 0.24); }
+    @keyframes bubbleUp {
+      0% { transform: translateY(0) scale(0.74); }
+      80% { transform: scaleY(1.07) scaleX(0.95); }
+      100% { transform: translateY(-105vh) scale(0.8); }
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      min-height: 100vh;
+      box-shadow: var(--sidebar-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 18px 0;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 99;
+      border-top-right-radius: 24px;
+      border-bottom-right-radius: 32px;
+    }
+    .sidebar-nav {
+      width: 100%;
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+    }
+    /* Animated fill buttons */
+    .sidebar-nav button {
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+      color: #eaf6ff;
+      z-index: 1;
+      font-size: 1.13em;
+      padding: 18px 0 18px 26px;
+      font-family: inherit;
+      letter-spacing: 1.2px;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.22s ease;
+    }
+    .sidebar-nav button::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary) 15%, var(--secondary) 90%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s cubic-bezier(0.4, 0.2, 0.4, 1);
+      z-index: -1;
+      border-radius: 0 16px 16px 0;
+    }
+    .sidebar-nav button:hover::before,
+    .sidebar-nav button:focus::before,
+    .sidebar-nav button.active::before {
+      transform: scaleX(1);
+    }
+    .sidebar-nav button:hover,
+    .sidebar-nav button:focus,
+    .sidebar-nav button.active {
+      color: #fff !important;
+      background: transparent !important;
+    }
+    body.white .sidebar-nav button {
+      color: #20272b !important;
+    }
+    body.white .sidebar-nav button::before,
+    body.white .sidebar-nav button.active::before {
+      background: linear-gradient(90deg, #2b6ea1 15%, #8ec2ed 90%);
+    }
+    body.white .sidebar-nav button:hover,
+    body.white .sidebar-nav button:focus,
+    body.white .sidebar-nav button.active {
+      color: #121823 !important;
+    }
+    /* Content */
+    .content {
+      margin-left: 260px;
+      width: 100%;
+      padding: 30px 2vw 44px 2vw;
+    }
+    .screen {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--dark-card-bg);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--secondary);
+      padding: 28px 30px 20px 30px;
+      display: none;
+      color: var(--dark-card-text);
+    }
+    body.white .screen {
+      background: var(--white-card-bg);
+      color: var(--white-card-text);
+      border-color: #b2cbe6;
+    }
+    .active {
+      display: block;
+      animation: fadeIn 0.7s;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(17px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    h2 {
+      font-size: 2em;
+      background: var(--header-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin: 30px 0 18px 0;
+    }
+    .card {
+      flex: 1 1 295px;
+      min-width: 260px;
+      background: var(--dark-card-bg);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      box-shadow: 0 0 16px #08f7fe44;
+      padding: 18px 13px;
+      margin-bottom: 8px;
+      font-size: 1.08em;
+      text-align: left;
+      color: var(--dark-card-text);
+      transition: background 0.7s, color 0.5s, border-color 0.5s;
+    }
+    body.white .card {
+      background: var(--white-card-bg);
+      color: var(--white-card-text);
+      border-color: #bde0fe;
+      box-shadow: none;
+    }
+    .career-scroll {
+      max-height: 320px;
+      overflow: auto;
+      background: rgba(29, 11, 40, 0.05);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      color: var(--dark-card-text);
+    }
+    body.white .career-scroll {
+      background: #eaf4ff;
+      color: var(--white-card-text);
+    }
+    .career-scroll li {
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    hr.divider {
+      border: none;
+      border-top: 3px solid var(--divider-color);
+      opacity: 0.3;
+      margin: 30px 0 28px;
+    }
+    /* Puzzle animation */
+    .puzzle-zone {
+      width: 100%;
+      height: 140px;
+      margin: 18px 0 13px 0;
+      position: relative;
+    }
+    .puzzle-block {
+      position: absolute;
+      border-radius: 16px;
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 0 20px var(--primary), 0 0 48px var(--secondary) inset;
+      text-shadow: 0 1px 14px #08f7fe, 0 2px 22px #ff46ba;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.04em;
+      border: 2px solid #f5d300cc;
+      opacity: 0;
+      animation: puzzleBlockIn 0.8s forwards;
+      transition: background 0.3s, filter 0.3s;
+    }
+    @keyframes puzzleBlockIn {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .anim-controls {
+      margin: 18px 0;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 1rem;
+    }
+    .anim-controls label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .anim-controls input[type="color"],
+    .anim-controls input[type="range"],
+    .anim-controls select {
+      cursor: pointer;
+    }
+    /* Settings cards */
+    .settings-card {
+      border: 2.5px dashed var(--accent);
+      padding: 22px;
+      background: rgba(16, 15, 32, 0.9);
+      border-radius: 18px;
+      margin-top: 18px;
+      color: var(--dark-card-text);
+      transition: color 0.5s;
+    }
+    body.white .settings-card {
+      color: var(--white-card-text);
+      background: #f2f6ffdd;
+      border-color: #8db7f2;
+    }
+    /* Responsive */
+    @media (max-width: 800px) {
+      .sidebar {
+        width: 70px;
+        min-width: 70px;
+      }
+      .sidebar-nav button {
+        font-size: 1.12em;
+        padding: 14px 0 14px 14px;
+      }
+      .content {
+        margin-left: 70px;
+        padding: 12px 3vw;
+      }
+      .screen {
+        padding: 9px 2vw;
+      }
+      .career-scroll {
+        max-height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-float dark" id="float-bg"></div>
+  <div class="bubble-bg" id="bubble-bg"></div>
+  <nav class="sidebar">
+    <div class="sidebar-nav">
+      <button onclick="showScreen(0)" id="navbtn-0" class="active">Home</button>
+      <button onclick="showScreen(1)" id="navbtn-1">Learn</button>
+      <button onclick="showScreen(2)" id="navbtn-2">Visualizer</button>
+      <button onclick="showScreen(3)" id="navbtn-3">Career Path</button>
+      <button onclick="showScreen(4)" id="navbtn-4">Special Acknowledgement</button>
+      <button onclick="showScreen(5)" id="navbtn-5">Settings</button>
+    </div>
+  </nav>
+  <main class="content">
+    <!-- Home -->
+    <div id="screen1" class="screen active">
+      <h2>Welcome to Blockchain Explorer!</h2>
+      <p>Explore blockchain careers and tech—Team C for TIS Expo 9A. Interactive visuals will explain blockchain developer skills and jobs. Choose backgrounds, fonts, and color modes for your own app experience.</p>
+      <hr class="divider" />
+      <ul class="themed-list">
+        <li>This app teaches “Career Options in Computer Science.”</li>
+        <li>Topics include blockchain jobs, global skills, and the future of secure digital tech.</li>
+      </ul>
+    </div>
+    <!-- Learn -->
+    <div id="screen2" class="screen">
+      <h2>Explore Blockchain Topics</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>What is a blockchain?</h4>
+          <p>A blockchain is a secure, distributed database where data is saved as blocks and each block is linked to the previous one, ensuring tamper-proof records.</p>
+          <p>Because each block connects securely to all previous blocks, the chain cannot be altered without detection, making it perfect for trusted transactions and ownership.</p>
+        </div>
+        <div class="card">
+          <h4>How is it used in tech?</h4>
+          <p>Blockchain runs cryptocurrencies, tracks product shipping, secures digital contracts, and enables transparent voting or identity systems.</p>
+          <p>Apps use blockchains for easy peer-to-peer security and for removing the need for centralized control, increasing efficiency and fairness.</p>
+        </div>
+        <div class="card">
+          <h4>Who is a blockchain developer?</h4>
+          <p>Blockchain developers code, test, and launch networks and smart contracts, designing digital solutions with security and privacy in mind.</p>
+          <p>They bring blockchain ideas to life, making apps and systems that are secure, scalable, and transformative for multiple sectors.</p>
+        </div>
+        <div class="card">
+          <h4>What do they do?</h4>
+          <p>These engineers write complex code for blockchain platforms, integrate and audit smart contracts, and maintain encrypted networks.</p>
+          <p>Their job includes fixing vulnerabilities, collaborating across teams, and customizing distributed systems for clients.</p>
+        </div>
+        <div class="card">
+          <h4>How do they create blockchains?</h4>
+          <p>Developers use tools like Solidity, Go, Python, or JavaScript to build blockchains, set up the processing rules, and validate connections.</p>
+          <p>The process involves coding transaction logic, launching test networks, and applying security practices for reliability and privacy.</p>
+        </div>
+        <div class="card">
+          <h4>Why is blockchain important?</h4>
+          <p>Blockchain enables tamper-proof records, powering secure money transfers, digital rights, and automated contracts for safe global commerce.</p>
+          <p>This technology replaces trust in individuals with trust in mathematics and network consensus, making fraud nearly impossible in supported systems.</p>
+        </div>
+        <div class="card">
+          <h4>Why is the developer important?</h4>
+          <p>Blockchain developers unlock the technology for real-world use, designing products and platforms for finance, healthcare, logistics, and more.</p>
+          <p>They’re crucial for the future worldwide adoption of secure, decentralized solutions, shaping how information, assets, and trust are managed.</p>
+        </div>
+      </div>
+      <h3 style="margin-top: 35px;">Summing Up</h3>
+      <div class="card">
+        <p>Blockchain developers build the systems for secure digital value. Their work creates money, contracts, and apps trusted in every country. Demand and importance are rising everywhere as blockchain transforms industry and society.</p>
+      </div>
+    </div>
+    <!-- Visualizer -->
+    <div id="screen3" class="screen">
+      <h2>Blockchain Visualizer: Puzzle Chain</h2>
+      <div class="puzzle-zone" id="blockchainAnim"></div>
+      <div class="anim-controls">
+        <label>Theme Color:
+          <input type="color" id="animColor" value="#08F7FE" />
+        </label>
+        <label>Block Size:
+          <input type="range" id="animSize" min="30" max="110" value="75" />
+        </label>
+        <label>Speed:
+          <input type="range" id="animSpeed" min="0.3" max="1.5" step="0.1" value="1" />
+        </label>
+        <label>Neon Glow:
+          <input type="checkbox" id="neonGlow" checked />
+        </label>
+        <button onclick="startAnimation()">Restart</button>
+      </div>
+      <p>See the blockchain built block by block! Adjust color, block size, speed, and neon glow for your perfect digital puzzle.</p>
+    </div>
+    <!-- Career Path -->
+    <div id="screen4" class="screen">
+      <h2>Career Path & Opportunities</h2>
+      <h3>Qualifications to Become a Blockchain Developer</h3>
+      <ul class="themed-list">
+        <li>Bachelor’s degree in Computer Science, IT, Math, or Engineering (preferred, not always required)</li>
+        <li>Proficiency in programming (Solidity, JavaScript, Python, Go, Java, C++)</li>
+        <li>Understanding cryptography, algorithms, and secure computing</li>
+        <li>Knowledge of blockchain protocols and distributed ledger systems</li>
+        <li>Smart contract and dApp experience</li>
+        <li>Familiarity with web development (HTML, CSS, JS) and related tech stacks</li>
+        <li>Practical work experience (projects, frameworks, hackathons, open-source)</li>
+        <li>Commitment to learning and evolving with blockchain technology</li>
+      </ul>
+      <h3>Key Skills</h3>
+      <ul class="themed-list">
+        <li>Solid programming skills in Solidity, Python, Go, JavaScript</li>
+        <li>Understanding of cryptography and security fundamentals</li>
+        <li>Experience with smart contracts and decentralized apps (dApps)</li>
+        <li>Team collaboration, agile practice, and code review</li>
+        <li>Debugging, optimization, and troubleshooting distributed systems</li>
+        <li>Problem-solving and self-learning capacity</li>
+        <li>Blockchain architecture and consensus protocols</li>
+        <li>API integration and cross-platform interoperability</li>
+      </ul>
+      <h3>Salary Guide (Global)</h3>
+      <ul class="career-scroll">
+        <li>Entry-level: $80,000 – $120,000 USD/year</li>
+        <li>Mid-level: $120,000 – $160,000 USD/year</li>
+        <li>Senior: $160,000 – $200,000+ USD/year</li>
+        <li>Solidity/Rust Dev (specialized): $140,000 – $210,000</li>
+        <li>Backend Protocol Engineer: $150,000 – $220,000+</li>
+        <li>Remote Roles: $100,000 – $180,000 (or tokens/equity)</li>
+        <li>India: ₹19L – ₹107L (top 10% earn ₹63L+)</li>
+        <li>US Average: $146,250; Hourly: $70+</li>
+        <li>Singapore: S$78k – S$160k/year</li>
+        <li>Germany: €75k – €120k/year</li>
+        <li>Japan: ¥8M – ¥17M/year</li>
+        <li>Other regions: $40,000 – $100,000 USD/year</li>
+      </ul>
+      <h3>Companies Dependent on Blockchain</h3>
+      <ul class="career-scroll">
+        <li>Binance – crypto exchange</li>
+        <li>Coinbase – wallet & trading</li>
+        <li>Ethereum Foundation – smart contract development</li>
+        <li>Solana Labs – high-speed blockchain</li>
+        <li>Ripple – cross-border payments</li>
+        <li>Polygon – Ethereum scaling</li>
+        <li>Stellar Development Foundation – cross-border finance</li>
+        <li>Chainlink – decentralized oracles</li>
+        <li>Tezos – smart contract platform</li>
+        <li>Bitfinex – crypto exchange</li>
+        <li>NEAR Protocol – scalable blockchain</li>
+        <li>Zilliqa – high-throughput blockchain</li>
+        <li>Filecoin – decentralized storage</li>
+        <li>Algorand – blockchain infrastructure</li>
+      </ul>
+    </div>
+    <!-- Speacial Acknowlegement -->
+    <div id="screen5" class="screen">
+      <h2>Thanks & Acknowledgements</h2>
+      <div class="card" style="background: rgba(248, 29, 229, 0.08)">
+        <p>
+          We sincerely thank Mrs. Uma for her morale-boosting guidance and encouragement throughout this project. Special appreciation goes to Team C members for their creative teamwork, persistence, and effort. Our ex-leader Mr. Fahil deserves recognition for constant motivation and support during challenging steps. Gratitude also to Mr. Pavithran for leadership and constructive advice. The valuable feedback from classmates helped us test and improve every detail. The Expo organizers provided us a wonderful platform to showcase our talent. We learned teamwork, technical skills, and creative thinking together over weeks of hard work. Thank you to everyone who inspired us to reach new heights and share our blockchain career app with IX-A and beyond.
+        </p>
+      </div>
+    </div>
+    <!-- Settings -->
+    <div id="screen6" class="screen">
+      <h2>Customize Your App</h2>
+      <div class="settings-card">
+        <p>Pick any font for your app—instantly applied!</p>
+        <select onchange="updateFont(this.value)" id="fontSel">
+          <option value="0">Comic Sans MS</option>
+          <option value="1">Orbitron</option>
+          <option value="2">Roboto</option>
+          <option value="3">Montserrat</option>
+          <option value="4">Fira Code</option>
+          <option value="5">Courier Prime</option>
+          <option value="6">Poppins</option>
+          <option value="7">Source Code Pro</option>
+          <option value="8">Nunito</option>
+          <option value="9">VT323 (pixel)</option>
+          <option value="10">Inter</option>
+          <option value="11">Manrope</option>
+          <option value="12">DM Sans</option>
+          <option value="13">Geist</option>
+          <option value="14">Work Sans</option>
+          <option value="15">Spectral</option>
+          <option value="16">Zilla Slab</option>
+          <option value="17">Aleo</option>
+          <option value="18">Bitter</option>
+          <option value="19">Frank Ruhl Libre</option>
+          <option value="20">Instrument Sans</option>
+          <option value="21">Lexend</option>
+          <option value="22">Urbanist</option>
+          <option value="23">Canicule Display</option>
+          <option value="24">Satoshi</option>
+          <option value="25">Migra</option>
+          <option value="26">Champ</option>
+          <option value="27">Switzer</option>
+          <option value="28">Eudoxus Sans</option>
+          <option value="29">Piazzolla</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="settings-card" style="min-width:220px;">
+          <p>Choose your floating background effect!</p>
+          <select onchange="updateBackground(this.value)" id="bgSel">
+            <option value="dark">Dark/Glitch</option>
+            <option value="white">White</option>
+            <option value="water">Water</option>
+            <option value="bubble">Bubble</option>
+            <option value="waterbubble">Water Bubble</option>
+            <option value="space">Space with Planets</option>
+            <option value="neonglitch">Neon Glitch</option>
+            <option value="skyblue">Sky Blue</option>
+            <option value="retro">Retro Gradient</option>
+            <option value="gold">Gold</option>
+            <option value="pastel">Pastel</option>
+            <option value="coral">Coral</option>
+            <option value="grayscale">Grayscale</option>
+            <option value="forest">Forest</option>
+            <option value="dusk">Dusk</option>
+            <option value="purplematrix">Purple Matrix</option>
+            <option value="cyberpunk">Cyberpunk</option>
+            <option value="earth">Earth</option>
+            <option value="clay">Clay</option>
+            <option value="tricolor">Tricolor</option>
+            <option value="peach">Peach</option>
+            <option value="lilac">Lilac</option>
+          </select>
+        </div>
+        <div class="settings-card" style="min-width:220px;">
+          <p>Color Mode</p>
+          <select onchange="updateMode(this.value)" id="modeSel">
+            <option value="dark">Dark</option>
+            <option value="white">White</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    // Navigation
+    function showScreen(i) {
+      document.querySelectorAll('.screen').forEach((s, idx) =>
+        s.classList.toggle('active', idx === i)
+      );
+      for (let idx=0; idx<6; idx++) {
+        const b = document.getElementById('navbtn-'+idx);
+        b.classList.toggle('active', idx === i);
+      }
+    }
+    // Font list
+    const fontFamilies = [
+      "'Comic Sans MS','Comic Sans',cursive,sans-serif",
+      "'Orbitron',Arial,sans-serif",
+      "'Roboto',Arial,sans-serif",
+      "'Montserrat',Arial,sans-serif",
+      "'Fira Code',monospace",
+      "'Courier Prime',Courier,monospace",
+      "'Poppins',Arial,sans-serif",
+      "'Source Code Pro',monospace",
+      "'Nunito',Arial,sans-serif",
+      "'VT323',monospace",
+      "'Inter',Arial,sans-serif",
+      "'Manrope',Arial,sans-serif",
+      "'DM Sans',Arial,sans-serif",
+      "'Geist',Arial,sans-serif",
+      "'Work Sans',Arial,sans-serif",
+      "'Spectral',serif",
+      "'Zilla Slab',serif",
+      "'Aleo',serif",
+      "'Bitter',serif",
+      "'Frank Ruhl Libre',serif",
+      "'Instrument Sans',sans-serif",
+      "'Lexend',sans-serif",
+      "'Urbanist',sans-serif",
+      "'Canicule Display',sans-serif",
+      "'Satoshi',sans-serif",
+      "'Migra',serif",
+      "'Champ',sans-serif",
+      "'Switzer',sans-serif",
+      "'Eudoxus Sans',sans-serif",
+      "'Piazzolla',serif"
+    ];
+    function updateFont(idx) {
+      document.body.style.fontFamily = fontFamilies[idx];
+      for(let i=0;i<fontFamilies.length;i++){
+        document.getElementById('font-link-'+i).disabled = (i!==parseInt(idx));
+      }
+      localStorage.setItem("fontSel", idx);
+    }
+    function updateMode(v) {
+      document.body.classList.remove("white");
+      if(v === "white") document.body.classList.add("white");
+      localStorage.setItem("modeSel", v);
+    }
+    function updateBackground(val) {
+      const floatBg = document.getElementById('float-bg');
+      floatBg.className = "bg-float " + val;
+      const bubbleBg = document.getElementById('bubble-bg');
+      bubbleBg.innerHTML = "";
+      if(val==="bubble" || val==="waterbubble"){
+        bubbleBg.style.display = "block";
+        let classes = val==="bubble" ? "bubble" : "bubble water";
+        for(let i=0; i<60; i++){
+          const s = Math.floor(Math.random()*22)+7;
+          const bubble = document.createElement('div');
+          bubble.className = classes;
+          bubble.style.left = Math.random()*99 + "vw";
+          bubble.style.width = bubble.style.height = s + "px";
+          bubble.style.animationDuration = (6 + Math.random()*8) + "s";
+          bubble.style.opacity = 0.44 + Math.random() * 0.36;
+          bubbleBg.appendChild(bubble);
+        }
+      } else {
+        bubbleBg.style.display = "none";
+      }
+      localStorage.setItem("bgSel", val);
+    }
+    // Restore settings
+    document.addEventListener("DOMContentLoaded",() => {
+      if(localStorage.getItem("fontSel")){
+        document.getElementById("fontSel").value = localStorage.getItem("fontSel");
+        updateFont(localStorage.getItem("fontSel"));
+      }
+      if(localStorage.getItem("bgSel")){
+        document.getElementById("bgSel").value = localStorage.getItem("bgSel");
+        updateBackground(localStorage.getItem("bgSel"));
+      }
+      if(localStorage.getItem("modeSel")){
+        document.getElementById("modeSel").value = localStorage.getItem("modeSel");
+        updateMode(localStorage.getItem("modeSel"));
+      }
+      // Show Home screen on load
+      showScreen(0);
+    });
+    document.getElementById("fontSel").addEventListener("change", e => {
+      updateFont(e.target.value);
+    });
+    document.getElementById("bgSel").addEventListener("change", e => {
+      updateBackground(e.target.value);
+    });
+    document.getElementById("modeSel").addEventListener("change", e => {
+      updateMode(e.target.value);
+    });
+    // Blockchain Puzzle Animation
+    const animDiv = document.getElementById('blockchainAnim');
+    const blockData = [
+      {text:'Data',color:'#08F7FE'},
+      {text:'Hash',color:'#FE53BB'},
+      {text:'Prev Hash',color:'#F5D300'},
+      {text:'Nonce',color:'#fff'},
+      {text:'Timestamp',color:'#A4A4F9'},
+      {text:'Block ID',color:'#43f7ca'}
+    ];
+    function clearAnim() {
+      animDiv.innerHTML = '';
+    }
+    function startAnimation() {
+      clearAnim();
+      const size = +document.getElementById('animSize').value;
+      const color = document.getElementById('animColor').value;
+      const speed = +document.getElementById('animSpeed').value;
+      const neon = document.getElementById('neonGlow').checked;
+      const baseLeft = 24;
+      const baseTop = 22;
+      const gap = size*0.8;
+      for(let i=0; i<blockData.length; i++){
+        setTimeout(()=>{
+          let b = document.createElement('div');
+          b.className = 'puzzle-block';
+          b.style.left = (baseLeft+i*gap-(i%2)*gap/2) + 'px';
+          b.style.top = baseTop + (i%2?size*0.5:0) + 'px';
+          b.style.width = size + 'px';
+          b.style.height = size*0.65 + 'px';
+          b.style.background = neon ? `linear-gradient(92deg,${color}aa 60%,${blockData[i].color}88 100%)` : color;
+          b.style.filter = neon ? `drop-shadow(0 0 20px ${color}) brightness(1.24)` : 'none';
+          b.style.borderColor = neon ? '#fff' : '#1779ff';
+          b.innerHTML = `<span style="padding:4px 8px;background:rgba(255,255,255,0.92);color:#171829;border-radius:8px;box-shadow:0 0 4px #fff;">${blockData[i].text}</span>`;
+          b.style.opacity = "0";
+          b.style.animationDelay = (0.24*i/speed) + "s";
+          animDiv.appendChild(b);
+          setTimeout(()=>{b.style.opacity='1';}, 200 + 240*i/speed);
+        }, i*350/speed);
+      }
+    }
+    document.getElementById('animColor').addEventListener('input', startAnimation);
+    document.getElementById('animSize').addEventListener('input', startAnimation);
+    document.getElementById('animSpeed').addEventListener('input', startAnimation);
+    document.getElementById('neonGlow').addEventListener('input', startAnimation);
+    startAnimation();
+  </script>
+</body>
+</html>
